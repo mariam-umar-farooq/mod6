@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 - Your Country, Your Venture</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+
+  :root{--bg:#F4FBF7;--surface:#FFFFFF;--ink:#1A2E1F;--ink-light:#4A6455;--accent:#1A6B3C;--accent-light:#D4F0E0;--border:#C8E0D2;--amber:#D4870A;--amber-light:#FFF3CD;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink);min-height:100vh;}
+  .progress-bar-wrap{height:3px;background:var(--border);width:100%;}
+  .progress-bar-fill{height:100%;background:#1AC978;transition:width .4s ease;}
+  .tab-nav{display:flex;background:var(--surface);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:100;}
+  .tab-nav::-webkit-scrollbar{display:none;}
+  .tab-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:14px 18px;border:none;background:none;cursor:pointer;color:var(--ink-light);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:6px;}
+  .tab-btn:hover{color:var(--accent);}
+  .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .tab-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .2s;}
+  .tab-btn.done .tab-dot,.tab-btn.active .tab-dot{background:var(--accent);}
+  .panel{display:none;padding:32px 24px 60px;max-width:720px;margin:0 auto;}
+  .panel.active{display:block;animation:fadeUp .4s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .panel-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:4px 10px;border-radius:4px;margin-bottom:14px;}
+  .panel h2{font-family:'DM Serif Display',serif;font-size:clamp(22px,4vw,30px);line-height:1.2;margin-bottom:10px;}
+  .panel-intro{font-size:14px;color:var(--ink-light);line-height:1.65;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+  .time-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink-light);background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:3px 10px;margin-bottom:20px;}
+  .q-block{margin-bottom:24px;}
+  .q-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.5;}
+  .q-hint{font-size:12px;color:var(--ink-light);margin-bottom:8px;line-height:1.5;font-style:italic;}
+  textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.6;color:var(--ink);background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;resize:vertical;min-height:90px;outline:none;transition:border-color .2s;}
+  textarea:focus{border-color:var(--accent);}
+  textarea::placeholder{color:#B0C8BA;}
+  .example-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin:20px 0 10px;}
+  .veja-box{background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;margin-bottom:20px;font-size:13px;line-height:1.6;color:var(--ink-light);}
+  .veja-box strong{color:var(--accent);font-weight:600;}
+  .step-item{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .step-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step-body{flex:1;font-size:13px;line-height:1.5;}
+  .step-body strong{color:var(--ink);font-weight:600;}
+  .step-body span{color:var(--ink-light);}
+  .callout{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;line-height:1.6;color:var(--ink);margin:16px 0 24px;}
+  .callout.amber{background:var(--amber-light);border-color:var(--amber);}
+  .callout strong{font-weight:600;}
+  hr.div{border:none;border-top:1px solid var(--border);margin:28px 0;}
+  .sorter{margin-bottom:24px;}
+  .sort-item{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .sort-statement{font-size:13px;color:var(--ink);line-height:1.5;margin-bottom:10px;}
+  .sort-options{display:flex;gap:6px;flex-wrap:wrap;}
+  .sort-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--bg);color:var(--ink-light);cursor:pointer;transition:all .15s;}
+  .sort-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .sort-btn.selected{background:var(--accent);border-color:var(--accent);color:white;}
+  .sort-feedback{font-size:12px;line-height:1.5;margin-top:10px;padding:8px 12px;border-radius:8px;display:none;}
+  .sort-feedback.show{display:block;}
+  .sort-feedback.correct{background:var(--accent-light);color:var(--accent);}
+  .sort-feedback.incorrect{background:var(--amber-light);color:#9A5D00;}
+  .done-banner{background:var(--accent-light);border:1.5px solid var(--accent);border-radius:12px;padding:20px 24px;text-align:center;display:none;margin-bottom:24px;}
+  .done-banner.show{display:block;animation:fadeUp .4s ease both;}
+  .done-banner h3{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);margin-bottom:6px;}
+  .done-banner p{font-size:13px;color:var(--accent);}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+  .btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:11px 20px;border-radius:9px;border:none;cursor:pointer;transition:all .2s;}
+  .btn-primary{background:var(--accent);color:white;}
+  .btn-primary:hover{background:#135A30;}
+  .btn-next{background:var(--ink);color:white;}
+  .btn-ghost{background:transparent;color:var(--ink-light);border:1.5px solid var(--border);}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:white;font-size:13px;font-weight:500;padding:10px 20px;border-radius:99px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;white-space:nowrap;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .footer-note{text-align:center;font-size:11px;color:var(--ink-light);padding:20px 24px;border-top:1px solid var(--border);}
+  .pdf-overlay{display:none;position:fixed;inset:0;background:white;z-index:9999;overflow-y:auto;}
+  .pdf-overlay.show{display:block;}
+  .pdf-toolbar{background:#48F89B;color:#0D3D24;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;border-bottom:2px solid #1AC978;}
+  .pdf-toolbar-logo{height:28px;width:auto;flex-shrink:0;}
+  .pdf-toolbar-text{font-size:12px;font-weight:500;line-height:1.4;flex:1;color:#0D3D24;}
+  .pdf-toolbar-text strong{font-weight:700;}
+  .pdf-toolbar-text em{font-style:italic;font-weight:600;}
+  .pdf-toolbar-actions{display:flex;gap:8px;flex-shrink:0;}
+  .btn-print{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 14px;border-radius:7px;border:2px solid #0D3D24;background:#0D3D24;color:#48F89B;cursor:pointer;}
+  .btn-close-pdf{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 12px;border-radius:7px;border:1.5px solid rgba(13,61,36,.4);background:transparent;color:#0D3D24;cursor:pointer;}
+  .pdf-content{max-width:680px;margin:0 auto;padding:40px 48px 60px;}
+  .pdf-header{border-bottom:2px solid #48F89B;padding-bottom:16px;margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+  .pdf-header-text{flex:1;}
+  .pdf-header-logo{height:36px;width:auto;flex-shrink:0;}
+  .pdf-course-tag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1AC978;margin-bottom:6px;}
+  .pdf-title{font-family:'DM Serif Display',serif;font-size:22px;color:#1A1A1A;line-height:1.2;margin-bottom:4px;}
+  .pdf-meta{font-size:12px;color:#6B6560;}
+  .pdf-section-heading{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1AC978;margin:24px 0 12px;padding-bottom:6px;border-bottom:1px solid #E2DDD8;}
+  .pdf-answer-block{margin-bottom:18px;page-break-inside:avoid;}
+  .pdf-answer-label{font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px;}
+  .pdf-answer-text{font-size:13px;color:#333;line-height:1.7;background:#F0FFF7;border-left:3px solid #48F89B;padding:10px 14px;border-radius:0 6px 6px 0;white-space:pre-wrap;word-wrap:break-word;}
+  .pdf-footer{margin-top:40px;padding-top:14px;border-top:1px solid #E2DDD8;font-size:11px;color:#6B6560;display:flex;justify-content:space-between;align-items:center;}
+  .pdf-footer-logo{height:18px;width:auto;}
+  @media print{*{visibility:hidden;}.pdf-overlay,.pdf-overlay *{visibility:visible;}.pdf-overlay{position:fixed;inset:0;overflow:visible;background:white;}.pdf-toolbar{display:none !important;}.pdf-content{padding:24px 48px;max-width:100%;}@page{margin:1.5cm;size:A4;}}
+  .sorter{margin-bottom:24px;}
+  .sort-item{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .sort-statement{font-size:13px;color:var(--ink);line-height:1.5;margin-bottom:10px;font-weight:600;}
+  .sort-options{display:flex;flex-direction:column;gap:6px;}
+  .sort-btn{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;transition:all .15s;text-align:left;}
+  .sort-btn:hover{border-color:var(--accent);}
+  .sort-btn.selected{background:var(--accent);border-color:var(--accent);color:white;}
+  .sort-feedback{font-size:12px;line-height:1.5;margin-top:10px;padding:8px 12px;border-radius:8px;display:none;}
+  .sort-feedback.show{display:block;}
+  .sort-feedback.correct{background:var(--accent-light);color:var(--accent);}
+  .sort-feedback.incorrect{background:var(--amber-light);color:#9A5D00;}
+  .step-item{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .step-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step-body{flex:1;font-size:13px;line-height:1.5;}
+  .step-body strong{color:var(--ink);font-weight:600;}
+  .step-body span{color:var(--ink-light);}
+
+  /* --- opp shared components --- */
+  .area-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .area-ic{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .area-body{flex:1;font-size:13px;line-height:1.5;}
+  .area-body strong{color:var(--ink);font-weight:600;}
+  .area-body span{color:var(--ink-light);}
+  .case-card{border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--surface);}
+  .case-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .case-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:3px 9px;border-radius:20px;}
+  .case-card h4{font-family:'DM Serif Display',serif;font-size:19px;color:var(--ink);margin:2px 0 2px;font-weight:400;}
+  .case-url{font-size:12px;color:var(--ink-light);word-break:break-all;margin-bottom:10px;display:block;}
+  .case-url a{color:var(--accent);text-decoration:none;}
+  .case-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+  @media(max-width:560px){.case-row{grid-template-columns:1fr;}}
+  .case-col h5{font-size:12px;font-weight:700;color:var(--ink);margin:0 0 5px;display:flex;align-items:center;gap:6px;}
+  .case-col ul{margin:0;padding-left:16px;}
+  .case-col li{font-size:12.5px;line-height:1.5;color:var(--ink-light);margin-bottom:4px;}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+  .stat-box{flex:1;min-width:120px;background:var(--accent-light);border-radius:11px;padding:11px 13px;}
+  .stat-box b{display:block;font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent);line-height:1.1;}
+  .stat-box span{font-size:11.5px;color:var(--ink-light);line-height:1.35;display:block;margin-top:3px;}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:33%"></div></div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" id="tab-0" onclick="showTab(0)"><span class="tab-dot"></span> 1 · Navigate Your Country</button>
+  <button class="tab-btn" id="tab-1" onclick="showTab(1)"><span class="tab-dot"></span> 2 · EU + National Together</button>
+  <button class="tab-btn" id="tab-2" onclick="showTab(2)"><span class="tab-dot"></span> 3 · Your Action Plan</button>
+</div>
+
+<div class="panel active" id="panel-0">
+  <div class="panel-tag">Module 5 · Activity 1 of 3</div>
+  <h2>Five Questions for Your National Context</h2>
+  <div class="time-badge">⏱ About 12 minutes</div>
+  <p class="panel-intro">Module 4 showed how much the national framework matters. Whatever country you're in - ERUA or beyond - these are the five questions that turn "I have an idea" into "I know how to register it." Use them as a checklist.</p>
+
+  <div class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Which legal form fits?</strong> <span>- cooperative, association, foundation, non-profit company, a dedicated "social enterprise" status? Each has trade-offs in profit distribution, governance and capital-raising.</span></div></div>
+  <div class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Where do you register - and how?</strong> <span>- which authority or register (a ministry, a regional governor, a national registry), and can you file online?</span></div></div>
+  <div class="step-item"><div class="step-num">3</div><div class="step-body"><strong>What are the requirements?</strong> <span>- minimum staff, share of employees from excluded groups, profit-reinvestment rules, a consultative body, impact measurement, supporting documents.</span></div></div>
+  <div class="step-item"><div class="step-num">4</div><div class="step-body"><strong>What funding &amp; tax advantages apply?</strong> <span>- national grants and loans, EU instruments (Module 2), and tax relief tied to reinvestment or employing vulnerable groups.</span></div></div>
+  <div class="step-item"><div class="step-num">5</div><div class="step-body"><strong>Where's the support network?</strong> <span>- incubators, ministries, universities, networks like ENSIE; and the national materials from your ERUA university's session.</span></div></div>
+
+  <div class="callout">🎥 <strong>Go to your national session.</strong> Each ERUA university ran a national Part B session (Bulgaria, France, Germany, Greece, Italy, Poland, Spain and more) covering its own legal and funding specifics in the local language. For the detail that applies to <em>you</em>, find your country's session recording on the course platform or ask your ERUA university.</div>
+
+  <div class="q-block">
+    <div class="q-label">🌍 Which country's framework will you plan within? Name it, and note which of the five questions you already know the answer to.</div>
+    <textarea id="w1" placeholder="I'll plan within… I already know…" oninput="autosave()"></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save as PDF</button>
+    <button class="btn btn-next" onclick="showTab(1)">Next →</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-1">
+  <div class="panel-tag">Module 5 · Activity 2 of 3</div>
+  <h2>The Dual Perspective</h2>
+  <div class="time-badge">⏱ About 10 minutes</div>
+  <p class="panel-intro">The whole module comes down to one skill: operating within the EU's collaborative framework while adapting to local realities. The two levels do different jobs.</p>
+
+  <div class="case-head" style="margin-bottom:10px;"><span class="case-badge">EU level · Part A</span></div>
+  <div class="area-item"><div class="area-ic">🇪🇺</div><div class="area-body"><strong>Sets the vision &amp; the money</strong> <span>- shared definitions, strategic documents (SEAP, SBI, Liège Roadmap), recommendations to Member States, and cross-border funding (InvestEU, EaSI, ESF+ Social Innovation+).</span></div></div>
+
+  <div class="case-head" style="margin:14px 0 10px;"><span class="case-badge">National level · Part B</span></div>
+  <div class="area-item"><div class="area-ic">🏛️</div><div class="area-body"><strong>Sets the legal reality</strong> <span>- the legal forms, registration process, requirements, tax treatment and support networks you actually use to start up.</span></div></div>
+
+  <div class="callout amber">🔗 <strong>How they connect.</strong> The EU can't register your enterprise - only your national framework can. But national frameworks increasingly take their cue from EU recommendations (the 2023 Council Recommendation asks Member States to build exactly these conditions). A smart founder reads both: EU priorities to aim at, national rules to comply with.</div>
+
+  <div class="q-block">
+    <div class="q-label">🤝 Give one concrete example of how an EU-level measure could help a venture that still has to register under national law.</div>
+    <textarea id="w2" placeholder="For example, an EU measure like… could help by…" oninput="autosave()"></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save as PDF</button>
+    <button class="btn btn-ghost" onclick="showTab(0)">← Back</button>
+    <button class="btn btn-next" onclick="showTab(2)">Next →</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-2">
+  <div class="panel-tag">Module 5 · Activity 3 of 3 · Course capstone</div>
+  <h2>Your Action Plan</h2>
+  <div class="time-badge">⏱ About 10 minutes</div>
+  <p class="panel-intro">Bring the whole module together. Sketch how you'd take one social idea from concept to a registered venture in your country.</p>
+
+  <div class="q-block">
+    <div class="q-label"><span style="color:var(--accent);font-weight:700;">Step 1 · </span>🎯 The idea &amp; the need - what social problem will your venture tackle, and in which country?</div>
+    <textarea id="r1" placeholder="My venture and the need it addresses:" oninput="autosave();checkDone()"></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span style="color:var(--accent);font-weight:700;">Step 2 · </span>🏛️ The legal form - which form or status would you choose, and why does it fit?</div>
+    <textarea id="r2" placeholder="I'd choose the legal form… because…" oninput="autosave();checkDone()"></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span style="color:var(--accent);font-weight:700;">Step 3 · </span>💶 Funding - name one EU instrument and one national source you'd pursue.</div>
+    <textarea id="r3" placeholder="EU: … | National: …" oninput="autosave();checkDone()"></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span style="color:var(--accent);font-weight:700;">Step 4 · </span>🤝 Support - who would you turn to (incubator, ministry, university, network) to help you register and grow?</div>
+    <textarea id="r4" placeholder="I'd turn to…" oninput="autosave()"></textarea>
+  </div>
+
+  <div class="done-banner" id="doneBanner">
+    <h3>🎓 Course complete - well done</h3>
+    <p>You can now explain the EU's vision and funding for the social economy, follow the universal process of becoming a social entrepreneur, read and compare national frameworks, and navigate your own country to turn an idea into a registered venture. Save your action plan - it's your roadmap.</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save plan as PDF</button>
+    <button class="btn btn-ghost" onclick="showTab(1)">← Back</button>
+  </div>
+</div>
+
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-toolbar">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABkCAMAAADjVt21AAAACXBIWXMAAAsSAAALEgHS3X78AAAAM1BMVEVHcExI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JsXaIzrAAAAEHRSTlMAMCBAYBDggMDwkNCgULBwaiguQQAAAWtJREFUWMPt2G1ugzAMBuCGfDmBdr7/aYdUdYUBwdjvtvyYD/BIMY5jc7v1GCGLIvgTh1gaY3UQZ46UI8RhLkfSRWeWPjAOM0WMw8VhHC4B4zAHkMMO5JQB4/AIcjiDnHWKDA6BHPYgh0AODyCngpwEchYHszkB5FSQQyBnBDn87/yKM3ZWP7Wz+zX01X9qX/2Z+nq/qK/3PXc1/6DmMdfTvAqan0HzPGa/2DnTn+1fkH2wvZ+29uW0SIpXb+T31Ko7afj1gUtUKY4aLV0cw9Tu6bKI03kXFSi5HHz3+xXmUJmLUJ7qkOQNWVgwrE21P78hD03BnD2g4oJpzynygrmY6tj41Ns2FhUFsxeTpmDEqU7mZ/0ZkJdU6eyl2jqkmhx2IIdAzrajadeBiHE21wyxEJicB8j5ds0gm5fJWafa4KyumWWHm0DOMtWgfwk2Z9HRbM471Tbn3dGMzldHszoEcl6pztZQj9U/GJ/PFzeemPqY1wAAAABJRU5ErkJggg==" alt="ERUA" class="pdf-toolbar-logo">
+    <div class="pdf-toolbar-text"><strong>Save as PDF:</strong> Click the button → your browser's print dialog opens → set the destination to <em>"Save as PDF"</em> → enable background graphics → save.</div>
+    <div class="pdf-toolbar-actions">
+      <button class="btn-print" onclick="window.print()">🖨 Save as PDF</button>
+      <button class="btn-close-pdf" onclick="closePDF()">✕ Close</button>
+    </div>
+  </div>
+  <div class="pdf-content" id="pdfContent"></div>
+</div>
+
+<div class="toast" id="toast">✓ Draft saved</div>
+<div class="footer-note">The EU and National Frameworks for Social Entrepreneurship · ERUA e-Course</div>
+
+<script>
+  var fields = {0:['w1'],1:['w2'],2:['r1','r2','r3','r4']};
+  var labels = {
+    w1:'The country you’ll plan within, and what you already know',
+    w2:'How an EU measure could help a nationally-registered venture',
+    r1:'Step 1 - the idea, the need, the country',
+    r2:'Step 2 - the legal form and why it fits',
+    r3:'Step 3 - one EU and one national funding source',
+    r4:'Step 4 - the support you’d turn to'
+  };
+  var panelTitles = {0:'Navigate Your Country',1:'EU + National Together',2:'Your Action Plan'};
+  var STORAGE_KEY='erua_mod6_module5';
+  var pdfTitle='Module 5 - Your Country, Your Venture';
+  var sortResult={};
+  function showTab(n){document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n);});document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',i===n);});document.getElementById('progressBar').style.width=[33,66,100][n]+'%';window.scrollTo({top:0,behavior:'smooth'});}
+  function allFieldIds(){var ids=[];Object.keys(fields).forEach(function(k){ids=ids.concat(fields[k]);});return ids;}
+  var toastTimer;
+  function autosave(){try{var data={};allFieldIds().forEach(function(id){var el=document.getElementById(id);if(el)data[id]=el.value;});data._sort=sortResult;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}clearTimeout(toastTimer);var t=document.getElementById('toast');t.classList.add('show');toastTimer=setTimeout(function(){t.classList.remove('show');},1800);}
+  function restoreDraft(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;var data=JSON.parse(raw);Object.keys(data).forEach(function(id){if(id==='_sort')return;var el=document.getElementById(id);if(el&&data[id]!=null)el.value=data[id];});checkDone();}catch(e){}}
+  function checkDone(){var done=['r1','r2','r3'].every(function(id){var el=document.getElementById(id);return el&&el.value.trim()!=='';});if(done){var b=document.getElementById('doneBanner');if(b)b.classList.add('show');var t=document.getElementById('tab-2');if(t)t.classList.add('done');}}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function saveAndExport(){
+    var date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    var logoSrc=document.querySelector('.pdf-toolbar-logo').src;
+    var sectionsHTML='';
+    Object.keys(fields).forEach(function(tab){var ids=fields[tab];var items='';ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var v=el.value.trim();if(!v)return;items+='<div class="pdf-answer-block"><div class="pdf-answer-label">'+(labels[id]||id)+'</div><div class="pdf-answer-text">'+esc(v)+'</div></div>';});if(items)sectionsHTML+='<div class="pdf-section-heading">'+panelTitles[tab]+'</div>'+items;});
+    document.getElementById('pdfContent').innerHTML='<div class="pdf-header"><div class="pdf-header-text"><div class="pdf-course-tag">ERUA e-Course · EU & National Frameworks</div><div class="pdf-title">'+pdfTitle+'</div><div class="pdf-meta">Saved on '+date+'</div></div><img src="'+logoSrc+'" alt="ERUA" class="pdf-header-logo"></div>'+sectionsHTML+'<div class="pdf-footer"><span>The EU and National Frameworks for Social Entrepreneurship · ERUA e-Course · CC BY-NC 4.0</span><img src="'+logoSrc+'" alt="ERUA" class="pdf-footer-logo"></div>';
+    var overlay=document.getElementById('pdfOverlay');overlay.classList.add('show');overlay.scrollTop=0;
+  }
+  function closePDF(){document.getElementById('pdfOverlay').classList.remove('show');}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',restoreDraft);}else{restoreDraft();}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 - National Frameworks in Focus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+
+  :root{--bg:#F4FBF7;--surface:#FFFFFF;--ink:#1A2E1F;--ink-light:#4A6455;--accent:#1A6B3C;--accent-light:#D4F0E0;--border:#C8E0D2;--amber:#D4870A;--amber-light:#FFF3CD;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink);min-height:100vh;}
+  .progress-bar-wrap{height:3px;background:var(--border);width:100%;}
+  .progress-bar-fill{height:100%;background:#1AC978;transition:width .4s ease;}
+  .tab-nav{display:flex;background:var(--surface);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:100;}
+  .tab-nav::-webkit-scrollbar{display:none;}
+  .tab-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:14px 18px;border:none;background:none;cursor:pointer;color:var(--ink-light);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:6px;}
+  .tab-btn:hover{color:var(--accent);}
+  .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .tab-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .2s;}
+  .tab-btn.done .tab-dot,.tab-btn.active .tab-dot{background:var(--accent);}
+  .panel{display:none;padding:32px 24px 60px;max-width:720px;margin:0 auto;}
+  .panel.active{display:block;animation:fadeUp .4s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .panel-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:4px 10px;border-radius:4px;margin-bottom:14px;}
+  .panel h2{font-family:'DM Serif Display',serif;font-size:clamp(22px,4vw,30px);line-height:1.2;margin-bottom:10px;}
+  .panel-intro{font-size:14px;color:var(--ink-light);line-height:1.65;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+  .time-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink-light);background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:3px 10px;margin-bottom:20px;}
+  .q-block{margin-bottom:24px;}
+  .q-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.5;}
+  .q-hint{font-size:12px;color:var(--ink-light);margin-bottom:8px;line-height:1.5;font-style:italic;}
+  textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.6;color:var(--ink);background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;resize:vertical;min-height:90px;outline:none;transition:border-color .2s;}
+  textarea:focus{border-color:var(--accent);}
+  textarea::placeholder{color:#B0C8BA;}
+  .example-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin:20px 0 10px;}
+  .veja-box{background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;margin-bottom:20px;font-size:13px;line-height:1.6;color:var(--ink-light);}
+  .veja-box strong{color:var(--accent);font-weight:600;}
+  .step-item{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .step-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step-body{flex:1;font-size:13px;line-height:1.5;}
+  .step-body strong{color:var(--ink);font-weight:600;}
+  .step-body span{color:var(--ink-light);}
+  .callout{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;line-height:1.6;color:var(--ink);margin:16px 0 24px;}
+  .callout.amber{background:var(--amber-light);border-color:var(--amber);}
+  .callout strong{font-weight:600;}
+  hr.div{border:none;border-top:1px solid var(--border);margin:28px 0;}
+  .sorter{margin-bottom:24px;}
+  .sort-item{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .sort-statement{font-size:13px;color:var(--ink);line-height:1.5;margin-bottom:10px;}
+  .sort-options{display:flex;gap:6px;flex-wrap:wrap;}
+  .sort-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--bg);color:var(--ink-light);cursor:pointer;transition:all .15s;}
+  .sort-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .sort-btn.selected{background:var(--accent);border-color:var(--accent);color:white;}
+  .sort-feedback{font-size:12px;line-height:1.5;margin-top:10px;padding:8px 12px;border-radius:8px;display:none;}
+  .sort-feedback.show{display:block;}
+  .sort-feedback.correct{background:var(--accent-light);color:var(--accent);}
+  .sort-feedback.incorrect{background:var(--amber-light);color:#9A5D00;}
+  .done-banner{background:var(--accent-light);border:1.5px solid var(--accent);border-radius:12px;padding:20px 24px;text-align:center;display:none;margin-bottom:24px;}
+  .done-banner.show{display:block;animation:fadeUp .4s ease both;}
+  .done-banner h3{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);margin-bottom:6px;}
+  .done-banner p{font-size:13px;color:var(--accent);}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+  .btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:11px 20px;border-radius:9px;border:none;cursor:pointer;transition:all .2s;}
+  .btn-primary{background:var(--accent);color:white;}
+  .btn-primary:hover{background:#135A30;}
+  .btn-next{background:var(--ink);color:white;}
+  .btn-ghost{background:transparent;color:var(--ink-light);border:1.5px solid var(--border);}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:white;font-size:13px;font-weight:500;padding:10px 20px;border-radius:99px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;white-space:nowrap;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .footer-note{text-align:center;font-size:11px;color:var(--ink-light);padding:20px 24px;border-top:1px solid var(--border);}
+  .pdf-overlay{display:none;position:fixed;inset:0;background:white;z-index:9999;overflow-y:auto;}
+  .pdf-overlay.show{display:block;}
+  .pdf-toolbar{background:#48F89B;color:#0D3D24;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;border-bottom:2px solid #1AC978;}
+  .pdf-toolbar-logo{height:28px;width:auto;flex-shrink:0;}
+  .pdf-toolbar-text{font-size:12px;font-weight:500;line-height:1.4;flex:1;color:#0D3D24;}
+  .pdf-toolbar-text strong{font-weight:700;}
+  .pdf-toolbar-text em{font-style:italic;font-weight:600;}
+  .pdf-toolbar-actions{display:flex;gap:8px;flex-shrink:0;}
+  .btn-print{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 14px;border-radius:7px;border:2px solid #0D3D24;background:#0D3D24;color:#48F89B;cursor:pointer;}
+  .btn-close-pdf{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 12px;border-radius:7px;border:1.5px solid rgba(13,61,36,.4);background:transparent;color:#0D3D24;cursor:pointer;}
+  .pdf-content{max-width:680px;margin:0 auto;padding:40px 48px 60px;}
+  .pdf-header{border-bottom:2px solid #48F89B;padding-bottom:16px;margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+  .pdf-header-text{flex:1;}
+  .pdf-header-logo{height:36px;width:auto;flex-shrink:0;}
+  .pdf-course-tag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1AC978;margin-bottom:6px;}
+  .pdf-title{font-family:'DM Serif Display',serif;font-size:22px;color:#1A1A1A;line-height:1.2;margin-bottom:4px;}
+  .pdf-meta{font-size:12px;color:#6B6560;}
+  .pdf-section-heading{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1AC978;margin:24px 0 12px;padding-bottom:6px;border-bottom:1px solid #E2DDD8;}
+  .pdf-answer-block{margin-bottom:18px;page-break-inside:avoid;}
+  .pdf-answer-label{font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px;}
+  .pdf-answer-text{font-size:13px;color:#333;line-height:1.7;background:#F0FFF7;border-left:3px solid #48F89B;padding:10px 14px;border-radius:0 6px 6px 0;white-space:pre-wrap;word-wrap:break-word;}
+  .pdf-footer{margin-top:40px;padding-top:14px;border-top:1px solid #E2DDD8;font-size:11px;color:#6B6560;display:flex;justify-content:space-between;align-items:center;}
+  .pdf-footer-logo{height:18px;width:auto;}
+  @media print{*{visibility:hidden;}.pdf-overlay,.pdf-overlay *{visibility:visible;}.pdf-overlay{position:fixed;inset:0;overflow:visible;background:white;}.pdf-toolbar{display:none !important;}.pdf-content{padding:24px 48px;max-width:100%;}@page{margin:1.5cm;size:A4;}}
+  .sorter{margin-bottom:24px;}
+  .sort-item{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .sort-statement{font-size:13px;color:var(--ink);line-height:1.5;margin-bottom:10px;font-weight:600;}
+  .sort-options{display:flex;flex-direction:column;gap:6px;}
+  .sort-btn{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer;transition:all .15s;text-align:left;}
+  .sort-btn:hover{border-color:var(--accent);}
+  .sort-btn.selected{background:var(--accent);border-color:var(--accent);color:white;}
+  .sort-feedback{font-size:12px;line-height:1.5;margin-top:10px;padding:8px 12px;border-radius:8px;display:none;}
+  .sort-feedback.show{display:block;}
+  .sort-feedback.correct{background:var(--accent-light);color:var(--accent);}
+  .sort-feedback.incorrect{background:var(--amber-light);color:#9A5D00;}
+  .step-item{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .step-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step-body{flex:1;font-size:13px;line-height:1.5;}
+  .step-body strong{color:var(--ink);font-weight:600;}
+  .step-body span{color:var(--ink-light);}
+
+  /* --- opp shared components --- */
+  .area-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;}
+  .area-ic{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .area-body{flex:1;font-size:13px;line-height:1.5;}
+  .area-body strong{color:var(--ink);font-weight:600;}
+  .area-body span{color:var(--ink-light);}
+  .case-card{border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--surface);}
+  .case-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .case-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:3px 9px;border-radius:20px;}
+  .case-card h4{font-family:'DM Serif Display',serif;font-size:19px;color:var(--ink);margin:2px 0 2px;font-weight:400;}
+  .case-url{font-size:12px;color:var(--ink-light);word-break:break-all;margin-bottom:10px;display:block;}
+  .case-url a{color:var(--accent);text-decoration:none;}
+  .case-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+  @media(max-width:560px){.case-row{grid-template-columns:1fr;}}
+  .case-col h5{font-size:12px;font-weight:700;color:var(--ink);margin:0 0 5px;display:flex;align-items:center;gap:6px;}
+  .case-col ul{margin:0;padding-left:16px;}
+  .case-col li{font-size:12.5px;line-height:1.5;color:var(--ink-light);margin-bottom:4px;}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+  .stat-box{flex:1;min-width:120px;background:var(--accent-light);border-radius:11px;padding:11px 13px;}
+  .stat-box b{display:block;font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent);line-height:1.1;}
+  .stat-box span{font-size:11.5px;color:var(--ink-light);line-height:1.35;display:block;margin-top:3px;}
+
+  .ctry{border:1.5px solid var(--border);border-radius:14px;padding:15px 17px;margin:13px 0;background:var(--surface);}
+  .ctry h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:19px;margin:0 0 2px;color:var(--ink);}
+  .ctry .flag{font-size:20px;margin-right:6px;}
+  .ctry .src{font-size:11px;color:var(--ink-light);margin-bottom:9px;}
+  .ctry h5{font-size:12px;font-weight:700;color:var(--accent);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.03em;}
+  .ctry ul{margin:0;padding-left:16px;}
+  .ctry li{font-size:12.5px;line-height:1.5;color:var(--ink-light);margin-bottom:3px;}
+  .ctry li strong{color:var(--ink);}
+  .verify{font-size:10.5px;font-weight:700;color:#C77D2E;background:#FDF3E7;border:1px solid #EBD3B0;border-radius:20px;padding:2px 9px;display:inline-block;margin-bottom:8px;}
+  .orig{margin-top:11px;border:1px dashed var(--border);border-radius:10px;background:#FAFAF7;padding:10px 13px;}
+  .orig .lbl{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-light);display:block;margin-bottom:5px;}
+  .orig p{font-size:12px;line-height:1.55;color:#555;margin:0;font-style:italic;}
+  .ctry h5.en{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:33%"></div></div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" id="tab-0" onclick="showTab(0)"><span class="tab-dot"></span> 1 · Italy &amp; Poland</button>
+  <button class="tab-btn" id="tab-1" onclick="showTab(1)"><span class="tab-dot"></span> 2 · Four More Countries</button>
+  <button class="tab-btn" id="tab-2" onclick="showTab(2)"><span class="tab-dot"></span> 3 · Reflection</button>
+</div>
+
+<div class="panel active" id="panel-0">
+  <div class="panel-tag">Module 4 · Activity 1 of 3</div>
+  <h2>National Frameworks: Italy &amp; Poland</h2>
+  <div class="time-badge">⏱ About 15 minutes</div>
+  <p class="panel-intro">Phase 4 - registration and legal form - is where the country matters. Here are two ERUA countries in detail. Notice how the same EU vision takes very different legal shapes.</p>
+
+  <div class="ctry">
+    <h4><span class="flag">🇮🇹</span>Italy</h4>
+    <div class="src">Source: University of Macerata (Prof. Laura Marchegiani)</div>
+    <h5>Main legal forms &amp; models</h5>
+    <ul>
+      <li><strong>Cooperatives</strong> and <strong>social cooperatives</strong> - the traditional backbone of Italian social enterprise</li>
+      <li><strong>Social enterprise ("impresa sociale")</strong> - a status with criteria on profit reinvestment, social-impact measurement and stakeholder involvement</li>
+      <li><strong>Benefit Corporation ("Società Benefit")</strong> and the <strong>socially-oriented start-up</strong> - newer forms creating shared social value</li>
+    </ul>
+    <h5>The innovation route (Legislative Decree 179/2012)</h5>
+    <ul>
+      <li>Introduced after the 2008 crisis to promote sustainable growth, new entrepreneurship and youth employment</li>
+      <li><strong>Innovative start-up</strong> criteria include: established ≤5 years; resident in Italy/EU/EEA with an Italian site; annual production ≤ €5m; <strong>no profit distribution</strong>; main purpose = innovative high-tech products/services; not formed by merger/demerger/sale</li>
+      <li>Plus at least one of: ≥15% of costs on R&D; or ≥1/3 of staff holding/pursuing a PhD (or qualified researchers)</li>
+    </ul>
+  </div>
+
+  <div class="ctry">
+    <h4><span class="flag">🇵🇱</span>Poland</h4>
+    <div class="src">Source: SWPS University (Agata Zioło)</div>
+    <h5>The sector &amp; the law</h5>
+    <ul>
+      <li>The "third sector": organisations that are neither profit-oriented nor part of the state</li>
+      <li>In 2023, <strong>106,200</strong> active social-economy entities, employing <strong>210,900</strong> people (incl. 27,200 from excluded/at-risk groups); PLN 55.6bn revenue. Largest groups: associations (31.2%), foundations (19.3%), sports associations (18.3%)</li>
+      <li>The <strong>Social Economy Act (5 August 2022)</strong> regulates social enterprises, adds financial/organisational support, and strengthens public administration's role</li>
+    </ul>
+    <h5>Legal forms &amp; getting status</h5>
+    <ul>
+      <li>Legal forms: <strong>social cooperative, workers' cooperative, NGO (foundation, association)</strong></li>
+      <li>Apply for social-enterprise status to the <strong>Voivode</strong> (regional governor) at the Voivodeship Office - in person, by mail, or electronically via <strong>ePUAP</strong></li>
+      <li>Key requirements: run a business or paid public-benefit activity; no public-authority control; provide social services or reintegration; employ <strong>≥3 people</strong> (min half-time); in reintegration enterprises, <strong>≥30%</strong> from excluded groups; have a consultative body; follow rules on profit distribution; submit supporting documents</li>
+    </ul>
+  </div>
+
+  <div class="q-block">
+    <div class="q-label">🔍 Italy leans on cooperatives and "impresa sociale" status; Poland on a 2022 Act and a regional-governor application. What's one practical difference a founder would feel?</div>
+    <textarea id="w1" placeholder="A founder would feel the difference in…" oninput="autosave()"></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save as PDF</button>
+    <button class="btn btn-next" onclick="showTab(1)">Next →</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-1">
+  <div class="panel-tag">Module 4 · Activity 2 of 3</div>
+  <h2>Four More Countries</h2>
+  <div class="time-badge">⏱ About 16 minutes</div>
+  <p class="panel-intro">Germany, Spain, Greece and Bulgaria each have their own framework. These profiles are summarised and translated from each partner university's national-language materials.</p>
+
+  <div class="callout amber"><span class="verify">⚠ VERIFY BEFORE PUBLISHING</span><br>Each profile below shows the <strong>English translation</strong> followed by the <strong>original source text</strong> (in a dashed box), condensed from each partner university's national-language materials. Please have each partner confirm the translation and the legal details against the original before this module goes live.</div>
+
+  <div class="ctry">
+    <h4><span class="flag">🇩🇪</span>Germany</h4>
+    <div class="src">Translated from: Europa-Universität Viadrina / Social Impact (Richardt, Jahnke, Rillcke, Söllner)</div>
+    <h5>Legal forms &amp; funding</h5>
+    <ul>
+      <li>Common forms: <strong>gGmbH</strong> (non-profit limited company), <strong>eG</strong> (cooperative), <strong>e.V.</strong> (registered association), and the ordinary <strong>GmbH</strong></li>
+      <li>Funding: grants, crowdfunding, impact investing, and public-private partnerships</li>
+    </ul>
+    <h5>Best-practice examples cited</h5>
+    <ul>
+      <li><strong>Share</strong> (GmbH, 1+1 "buy one, give one"), <strong>Social Impact</strong> (gGmbH incubator running Social Impact Labs), <strong>Ackerdemia e.V.</strong>, plus Quartiermeister, SuperCoop Berlin and Joblinge</li>
+    </ul>
+    <div class="orig"><span class="lbl">📄 Original - Deutsch</span><p>Rechtsformen: gGmbH, eG, e.V. und andere Rechtsformen. Finanzierungsmöglichkeiten: Zuschüsse, Crowdfunding und Impact Investing; öffentlich-private Partnerschaften. Fallstudien erfolgreicher Sozialunternehmen: Share (GmbH, 1+1-Modell „Buy One, Give One“), Social Impact gGmbH (Schulungen, Beratung, Inkubation, Social Impact Labs), Ackerdemia e.V. („GemüseAckerdemie“), Quartiermeister (e.V./GmbH/Stiftung), SuperCoop Berlin eG, Joblinge.</p></div>
+  </div>
+
+  <div class="ctry">
+    <h4><span class="flag">🇪🇸</span>Spain</h4>
+    <div class="src">Translated from: Universidad de Las Palmas de Gran Canaria (Batista-Canino, Galván-Sánchez)</div>
+    <h5>Principles &amp; framework</h5>
+    <ul>
+      <li>The Spanish <strong>Social Economy Law</strong> sets guiding principles: primacy of people and social purpose over capital; democratic, participatory governance; internal and societal solidarity (local development, gender equality, inclusion, stable quality jobs); independence from public powers; generally "one person, one vote"</li>
+      <li>Regional law too - e.g. the <strong>Canary Islands Social Economy Law 3/2022</strong> and the Canary Islands Social Economy Strategy 2024–2027</li>
+      <li>Success cases are documented by <strong>Ashoka Spain</strong>; university-driven impact examples include <strong>RUTA7</strong></li>
+    </ul>
+    <div class="orig"><span class="lbl">📄 Original - Español</span><p>Ley de Economía Social española - principios orientadores: primacía de las personas y del fin social sobre el capital; gestión autónoma, transparente, democrática y participativa; promoción de la solidaridad interna y con la sociedad (desarrollo local, igualdad de oportunidades entre hombres y mujeres, cohesión social, inserción de personas en riesgo de exclusión, empleo estable y de calidad); independencia respecto a los poderes públicos; principio «un hombre, un voto». También: Ley de Economía Social de Canarias 3/2022 y Estrategia Canaria de Economía Social 2024–2027. Casos de éxito recopilados por Ashoka España; ejemplo universitario: RUTA7.</p></div>
+  </div>
+
+  <div class="ctry">
+    <h4><span class="flag">🇬🇷</span>Greece</h4>
+    <div class="src">Translated from: University of the Aegean (Koufodontis, Strogylopoulos, Apostolopoulos)</div>
+    <h5>Law &amp; registry</h5>
+    <ul>
+      <li>Governed by <strong>Law 4430/2016</strong> (which replaced and improved Law 4019/2011), organising the Social and Solidarity Economy (Κ.ΑΛ.Ο.)</li>
+      <li>Tools: new dedicated legal entities; tax and insurance incentives; a digitised <strong>General Registry of SSE actors</strong>; a national coordinating committee</li>
+      <li>Goal: spread the SSE across sectors and support self-managed, collective ventures, especially involving vulnerable groups</li>
+    </ul>
+    <div class="orig"><span class="lbl">📄 Original - Ελληνικά</span><p>Ο Νόμος 4430/2016 αντικατέστησε και βελτίωσε τον Νόμο 4019/2011, οργανώνοντας το οικοσύστημα της Κοινωνικής και Αλληλέγγυας Οικονομίας (Κ.ΑΛ.Ο.). Καθορίζει τι είναι οι «Φορείς Κ.ΑΛ.Ο.», τα κίνητρα (φοροαπαλλαγές, προγράμματα υποστήριξης) και το Ενιαίο Μητρώο Φορέων Κ.ΑΛ.Ο. για επίσημη αναγνώριση. Εργαλεία: καθιέρωση νέων νομικών προσώπων· φορολογικά και ασφαλιστικά κίνητρα· ψηφιοποίηση του Γενικού Μητρώου Φορέων· σύσταση Εθνικής και Συντονιστικής Επιτροπής. Στόχοι: διάχυση της Κ.ΑΛ.Ο. σε όλους τους τομείς και στήριξη εγχειρημάτων αυτοδιαχείρισης και συλλογικής κοινωνικής επιχειρηματικότητας.</p></div>
+  </div>
+
+  <div class="ctry">
+    <h4><span class="flag">🇧🇬</span>Bulgaria</h4>
+    <div class="src">Translated from: New Bulgarian University (national legal texts)</div>
+    <h5>Law, register &amp; advantages</h5>
+    <ul>
+      <li>The <strong>Social and Solidarity Economy Act</strong> (adopted 2018, in force 2019): rules to improve access to employment and training, enable social inclusion, and reduce inequality</li>
+      <li>Principles: primacy of social over economic goals; public/collective benefit; transparency; independence from state authorities; participation of members/employees in decisions</li>
+      <li>A social enterprise is a registered legal entity, entered in the <strong>Ministry of Labour and Social Policy register</strong> (seconomy.mlsp.government.bg)</li>
+      <li>Advantages: tax relief on donations; VAT exemptions on certain supplies; corporate-tax exemption on profit reinvested in the enterprise; plus MLSP support and training</li>
+    </ul>
+    <div class="orig"><span class="lbl">📄 Original - Български</span><p>Закон за социалната и солидарна икономика (обнародван 2018 г., в сила от 2019). Принципи: преимущество на социалните пред икономическите цели; сдружаване в обществена и/или колективна полза; публичност и прозрачност; независимост от органите на държавната власт; участие на членовете, работниците или служителите при вземане на управленски решения. Социалното предприятие е юридическо лице, вписано в регистъра на МТСП (seconomy.mlsp.government.bg). Основни преимущества: данъчни облекчения при дарения; освобождаване от ДДС при определени сделки; освобождаване от корпоративен данък, който се реинвестира в дейността; подкрепа от МТСП (методическа помощ, национални обучителни програми).</p></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save as PDF</button>
+    <button class="btn btn-ghost" onclick="showTab(0)">← Back</button>
+    <button class="btn btn-next" onclick="showTab(2)">Next →</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-2">
+  <div class="panel-tag">Module 4 · Activity 3 of 3</div>
+  <h2>Reflection</h2>
+  <div class="time-badge">⏱ About 8 minutes</div>
+  <p class="panel-intro">Compare the frameworks - then test whether the legal signatures stuck.</p>
+
+  <div class="q-label" style="margin-bottom:6px;">🧩 Quick check - which country?</div>
+  <p class="q-hint" style="margin-bottom:16px;">Tap the country each legal signature belongs to.</p>
+  <div class="sorter">
+    <div class="sort-item">
+      <div class="sort-statement">"Legal forms include the gGmbH, eG and e.V."</div>
+      <div class="sort-options">
+        <button class="sort-btn" onclick="sortAnswer(this,'q1','de')">Germany</button>
+        <button class="sort-btn" onclick="sortAnswer(this,'q1','it')">Italy</button>
+      </div>
+      <div class="sort-feedback" id="fb_q1"></div>
+    </div>
+    <div class="sort-item">
+      <div class="sort-statement">"Social-enterprise status through 'impresa sociale' and the Società Benefit."</div>
+      <div class="sort-options">
+        <button class="sort-btn" onclick="sortAnswer(this,'q2','it')">Italy</button>
+        <button class="sort-btn" onclick="sortAnswer(this,'q2','pl')">Poland</button>
+      </div>
+      <div class="sort-feedback" id="fb_q2"></div>
+    </div>
+    <div class="sort-item">
+      <div class="sort-statement">"The Social Economy Act of 2022; you apply for status to the Voivode."</div>
+      <div class="sort-options">
+        <button class="sort-btn" onclick="sortAnswer(this,'q3','pl')">Poland</button>
+        <button class="sort-btn" onclick="sortAnswer(this,'q3','gr')">Greece</button>
+      </div>
+      <div class="sort-feedback" id="fb_q3"></div>
+    </div>
+    <div class="sort-item">
+      <div class="sort-statement">"The Social &amp; Solidarity Economy is organised by Law 4430/2016 (Κ.ΑΛ.Ο.)."</div>
+      <div class="sort-options">
+        <button class="sort-btn" onclick="sortAnswer(this,'q4','gr')">Greece</button>
+        <button class="sort-btn" onclick="sortAnswer(this,'q4','bg')">Bulgaria</button>
+      </div>
+      <div class="sort-feedback" id="fb_q4"></div>
+    </div>
+  </div>
+
+  <hr class="div">
+  <div class="q-block">
+    <div class="q-label">🌍 Across all six countries, what do the frameworks have in common - and where do they differ most?</div>
+    <textarea id="r1" placeholder="In common… / Differ most in…" oninput="autosave();checkDone()"></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label">🏛️ Several countries offer tax advantages tied to reinvesting profit. Why is "reinvestment" such a recurring condition for social-enterprise status?</div>
+    <textarea id="r2" placeholder="Reinvestment keeps recurring because…" oninput="autosave();checkDone()"></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label">🧭 If you were advising a founder, what's the first national question they should answer before choosing a legal form?</div>
+    <textarea id="r3" placeholder="The first question they should answer is…" oninput="autosave();checkDone()"></textarea>
+  </div>
+
+  <div class="done-banner" id="doneBanner">
+    <h3>✓ Module 4 complete</h3>
+    <p>You've seen six national frameworks and how differently the same EU vision is implemented. The final module helps you navigate <em>your</em> country and plan your own venture. Save your work below.</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="saveAndExport()">↓ Save as PDF</button>
+    <button class="btn btn-ghost" onclick="showTab(1)">← Back</button>
+  </div>
+</div>
+
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-toolbar">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABkCAMAAADjVt21AAAACXBIWXMAAAsSAAALEgHS3X78AAAAM1BMVEVHcExI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JtI+JsXaIzrAAAAEHRSTlMAMCBAYBDggMDwkNCgULBwaiguQQAAAWtJREFUWMPt2G1ugzAMBuCGfDmBdr7/aYdUdYUBwdjvtvyYD/BIMY5jc7v1GCGLIvgTh1gaY3UQZ46UI8RhLkfSRWeWPjAOM0WMw8VhHC4B4zAHkMMO5JQB4/AIcjiDnHWKDA6BHPYgh0AODyCngpwEchYHszkB5FSQQyBnBDn87/yKM3ZWP7Wz+zX01X9qX/2Z+nq/qK/3PXc1/6DmMdfTvAqan0HzPGa/2DnTn+1fkH2wvZ+29uW0SIpXb+T31Ko7afj1gUtUKY4aLV0cw9Tu6bKI03kXFSi5HHz3+xXmUJmLUJ7qkOQNWVgwrE21P78hD03BnD2g4oJpzynygrmY6tj41Ns2FhUFsxeTpmDEqU7mZ/0ZkJdU6eyl2jqkmhx2IIdAzrajadeBiHE21wyxEJicB8j5ds0gm5fJWafa4KyumWWHm0DOMtWgfwk2Z9HRbM471Tbn3dGMzldHszoEcl6pztZQj9U/GJ/PFzeemPqY1wAAAABJRU5ErkJggg==" alt="ERUA" class="pdf-toolbar-logo">
+    <div class="pdf-toolbar-text"><strong>Save as PDF:</strong> Click the button → your browser's print dialog opens → set the destination to <em>"Save as PDF"</em> → enable background graphics → save.</div>
+    <div class="pdf-toolbar-actions">
+      <button class="btn-print" onclick="window.print()">🖨 Save as PDF</button>
+      <button class="btn-close-pdf" onclick="closePDF()">✕ Close</button>
+    </div>
+  </div>
+  <div class="pdf-content" id="pdfContent"></div>
+</div>
+
+<div class="toast" id="toast">✓ Draft saved</div>
+<div class="footer-note">The EU and National Frameworks for Social Entrepreneurship · ERUA e-Course</div>
+
+<script>
+  var fields = {0:['w1'],1:[],2:['r1','r2','r3']};
+  var labels = {
+    w1:'A practical difference a founder would feel (Italy vs Poland)',
+    r1:'What the six frameworks share, and where they differ most',
+    r2:'Why reinvestment is a recurring condition',
+    r3:'The first national question before choosing a legal form'
+  };
+  var panelTitles = {0:'Italy & Poland',1:'Four More Countries',2:'Reflection'};
+  var STORAGE_KEY='erua_mod6_module4';
+  var pdfTitle='Module 4 - National Frameworks in Focus';
+
+  var sortAnswers={q1:'de',q2:'it',q3:'pl',q4:'gr'};
+  var sortExplain={
+    q1:'Germany - the gGmbH, eG and e.V. are the German legal forms.',
+    q2:'Italy - "impresa sociale" status and the Società Benefit are Italian.',
+    q3:'Poland - the 2022 Social Economy Act; status is granted by the Voivode.',
+    q4:'Greece - Law 4430/2016 organises the Social and Solidarity Economy (Κ.ΑΛ.Ο.).'
+  };
+  var sortResult={};
+  function sortAnswer(btn,qid,choice){
+    var parent=btn.parentNode;
+    parent.querySelectorAll('.sort-btn').forEach(function(b){b.classList.remove('selected');});
+    btn.classList.add('selected');
+    var fb=document.getElementById('fb_'+qid);
+    fb.classList.add('show');
+    if(choice===sortAnswers[qid]){fb.className='sort-feedback show correct';fb.textContent='✓ Correct. '+sortExplain[qid];sortResult[qid]=true;}
+    else{fb.className='sort-feedback show incorrect';fb.textContent='Not quite. '+sortExplain[qid];sortResult[qid]=false;}
+    autosave();
+  }
+  function showTab(n){document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n);});document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',i===n);});document.getElementById('progressBar').style.width=[33,66,100][n]+'%';window.scrollTo({top:0,behavior:'smooth'});}
+  function allFieldIds(){var ids=[];Object.keys(fields).forEach(function(k){ids=ids.concat(fields[k]);});return ids;}
+  var toastTimer;
+  function autosave(){try{var data={};allFieldIds().forEach(function(id){var el=document.getElementById(id);if(el)data[id]=el.value;});data._sort=sortResult;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}clearTimeout(toastTimer);var t=document.getElementById('toast');t.classList.add('show');toastTimer=setTimeout(function(){t.classList.remove('show');},1800);}
+  function restoreDraft(){try{var raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;var data=JSON.parse(raw);Object.keys(data).forEach(function(id){if(id==='_sort')return;var el=document.getElementById(id);if(el&&data[id]!=null)el.value=data[id];});checkDone();}catch(e){}}
+  function checkDone(){var done=['r1','r2','r3'].every(function(id){var el=document.getElementById(id);return el&&el.value.trim()!=='';});if(done){var b=document.getElementById('doneBanner');if(b)b.classList.add('show');var t=document.getElementById('tab-2');if(t)t.classList.add('done');}}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function saveAndExport(){
+    var date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    var logoSrc=document.querySelector('.pdf-toolbar-logo').src;
+    var sectionsHTML='';
+    Object.keys(fields).forEach(function(tab){var ids=fields[tab];var items='';ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var v=el.value.trim();if(!v)return;items+='<div class="pdf-answer-block"><div class="pdf-answer-label">'+(labels[id]||id)+'</div><div class="pdf-answer-text">'+esc(v)+'</div></div>';});if(items)sectionsHTML+='<div class="pdf-section-heading">'+panelTitles[tab]+'</div>'+items;});
+    document.getElementById('pdfContent').innerHTML='<div class="pdf-header"><div class="pdf-header-text"><div class="pdf-course-tag">ERUA e-Course · EU & National Frameworks</div><div class="pdf-title">'+pdfTitle+'</div><div class="pdf-meta">Saved on '+date+'</div></div><img src="'+logoSrc+'" alt="ERUA" class="pdf-header-logo"></div>'+sectionsHTML+'<div class="pdf-footer"><span>The EU and National Frameworks for Social Entrepreneurship · ERUA e-Course · CC BY-NC 4.0</span><img src="'+logoSrc+'" alt="ERUA" class="pdf-footer-logo"></div>';
+    var overlay=document.getElementById('pdfOverlay');overlay.classList.add('show');overlay.scrollTop=0;
+  }
+  function closePDF(){document.getElementById('pdfOverlay').classList.remove('show');}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',restoreDraft);}else{restoreDraft();}
+
+</script>
+</body>
+</html>
